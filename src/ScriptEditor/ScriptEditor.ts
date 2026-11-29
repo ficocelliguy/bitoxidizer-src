@@ -238,7 +238,10 @@ export class ScriptEditor {
         const { filename, scripts } = rustFile(model);
         const spots = getRustRename(model.getValue(), filename, position.lineNumber, position.column, newName, scripts);
         if (spots.length === 0) {
-          return { edits: [], rejectReason: "Only a name defined in your scripts can be renamed, to a valid identifier" };
+          return {
+            edits: [],
+            rejectReason: "Only a name defined in your scripts can be renamed, to a valid identifier",
+          };
         }
         const range = (l: (typeof spots)[number]) => new monaco.Range(l.line, l.column, l.endLine, l.endColumn);
         // Other scripts: their open tab's model, else the script on the server, changed right away.

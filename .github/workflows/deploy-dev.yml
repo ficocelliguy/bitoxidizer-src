@@ -1,5 +1,8 @@
 name: "Deploy new pages build"
 
+# Manual: Actions tab -> "Deploy new pages build" -> Run workflow. Publishes to
+# https://ficocelliguy.github.io/bitoxidizer-src/ (Settings -> Pages -> Source: GitHub Actions).
+
 on:
   workflow_dispatch:
     inputs:

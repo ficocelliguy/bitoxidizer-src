@@ -39,7 +39,6 @@ import {
 import { PromptEvent } from "./ui/React/PromptManager";
 import { GetServer } from "./Server/AllServers";
 import {
-  getServerOnNetwork,
   numCycleForGrowth,
   numCycleForGrowthCorrected,
   processSingleServerGrowth,
@@ -188,10 +187,16 @@ export const ns: InternalAPI<NSFull> = {
     if (!server) {
       return out;
     }
-    for (let i = 0; i < server.serversOnNetwork.length; i++) {
-      const s = getServerOnNetwork(server, i);
-      if (s === null || s instanceof DarknetServer) continue;
-      const entry = helpers.returnServerID(s, returnOpts);
+    for (const neighborHostname of server.serversOnNetwork) {
+      const neighborServer = GetServer(neighborHostname);
+      if (neighborServer === null) {
+        throw helpers.errorMessage(
+          ctx,
+          `${neighborHostname} is on the network of ${server.hostname}, but we cannot find its data`,
+        );
+      }
+      if (neighborServer instanceof DarknetServer) continue;
+      const entry = helpers.returnServerID(neighborServer, returnOpts);
       if (entry === null) continue;
       out.push(entry);
     }
@@ -1118,14 +1123,6 @@ export const ns: InternalAPI<NSFull> = {
     deprecationWarning("ns.peek", "Use ns.port.peek instead.");
     // eslint-disable-next-line @typescript-eslint/no-unsafe-return -- This API intentionally returns any.
     return ns.port.peek(ctx, _portNumber);
-  },
-  isFullPort: (ctx, _portNumber) => {
-    deprecationWarning("ns.isFullPort", "Use ns.port.isFull instead.");
-    return ns.port.isFull(ctx, _portNumber);
-  },
-  isEmptyPort: (ctx, _portNumber) => {
-    deprecationWarning("ns.isEmptyPort", "Use ns.port.isEmpty instead.");
-    return ns.port.isEmpty(ctx, _portNumber);
   },
   clear: (ctx, _file) => {
     const path = helpers.filePath(ctx, "file", _file);

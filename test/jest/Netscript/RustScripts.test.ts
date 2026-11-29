@@ -6,7 +6,6 @@ import { startWorkerScript } from "../../../src/NetscriptWorker";
 import { workerScripts } from "../../../src/Netscript/WorkerScripts";
 import { RunningScript } from "../../../src/Script/RunningScript";
 import { Player } from "@player";
-import { Settings } from "../../../src/Settings/Settings";
 import { GetServer } from "../../../src/Server/AllServers";
 import { resetPidCounter } from "../../../src/Netscript/Pid";
 import { fixDoImportIssue, initGameEnvironment, setupBasicTestingEnvironment } from "../Utilities";
@@ -143,13 +142,13 @@ pub fn main() {
 
     it("catches a forgotten .await", () => {
       expect(errorFor('let stolen: f64 = ns.hack("n00dles");')).toContain(
-        "expected `f64`, found `impl Future<Output = f64>` (did you forget `.await`?)",
+        "mismatched types: expected `f64`, found `impl Future<Output = f64>`\n    help: did you forget `.await`?",
       );
     });
 
     it("suggests the right name for a typo", () => {
       expect(errorFor('let m = ns.get_server_max_mony("n00dles");')).toContain(
-        "no method named `get_server_max_mony` found for `NS`; did you mean `get_server_max_money`?",
+        "no method named `get_server_max_mony` found for struct `NS` in the current scope\n    help: a similar name exists: `get_server_max_money`",
       );
     });
 
@@ -193,7 +192,9 @@ pub async fn main(ns: NS) {
     });
 
     it("types interface fields", () => {
-      expect(errorFor('let ram: u32 = ns.get_server("home").max_ram;')).toContain("expected `u32`, found `f64`");
+      expect(errorFor('let ram: u32 = ns.get_server("home").max_ram;')).toContain(
+        "mismatched types: expected `u32`, found `f64`",
+      );
     });
 
     it("are up to date with NetscriptDefinitions.d.ts", () => {
@@ -249,7 +250,7 @@ fn collatz_len(mut n: u64) -> u32 {
 pub async fn main(ns: NS) {
     let host = ns.get_hostname();
     let wrapped: i32 = i32::MAX;
-    ns.print(&format!("{host}: collatz(27) = {}, {} {:.2}", collatz_len(27), wrapped + 1, 2.0f64.sqrt()));
+    ns.print(&format!("{host}: collatz(27) = {}, {} {:.2}", collatz_len(27), wrapped.wrapping_add(1), 2.0f64.sqrt()));
 }
 `,
       );
@@ -311,7 +312,7 @@ pub async fn main(ns: NS) {
 `,
       );
       const hosts = Player.getHomeComputer().serversOnNetwork.flatMap((ip) => GetServer(ip) ?? []);
-      const money = hosts.map((s) => [s.hostname, "moneyMax" in s ? s.moneyMax : 0] as const);
+      const money = hosts.map((s) => [s.hostname, s.moneyMax ?? 0] as const);
       money.sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
       const total = money.reduce((t, [, m]) => t + m, 0);
       const short = hosts.filter((s) => s.hostname.length < 10).length;
@@ -371,9 +372,9 @@ pub async fn main(ns: NS) {
 `,
       );
       const hosts = Player.getHomeComputer().serversOnNetwork.flatMap((ip) => GetServer(ip) ?? []);
-      const hackable = hosts.filter((s) => "moneyMax" in s && s.moneyMax > 0).length;
+      const hackable = hosts.filter((s) => (s.moneyMax ?? 0) > 0).length;
       const first = hosts[0];
-      const money = "moneyMax" in first ? first.moneyMax : 0;
+      const money = first.moneyMax ?? 0;
       const logs = runningScript.logs
         .map((l) => String(l))
         .filter((l) => !l.startsWith("getServerMaxMoney") && !l.startsWith("scan"));
@@ -419,7 +420,7 @@ pub async fn main(ns: NS) {
 `,
       );
       const hosts = Player.getHomeComputer().serversOnNetwork.flatMap((ip) => GetServer(ip) ?? []);
-      const money = (s: (typeof hosts)[number]) => ("moneyMax" in s ? s.moneyMax : 0);
+      const money = (s: (typeof hosts)[number]) => s.moneyMax ?? 0;
       const best = hosts.reduce((a, b) => (money(b) >= money(a) ? b : a));
       expect(runningScript.logs.at(-2)).toBe(`richest: ${best.hostname} (${money(best)})`);
       // scan (0.2 GB) and getServerMaxMoney (0.1 GB, called in the module) on top of the base 1.6 GB.
@@ -594,9 +595,8 @@ pub async fn main(ns: NS) {
       expect(runningScript.logs.join("\n")).toContain("panicked at panics.rs:6:9:\ncannot divide by 0");
     });
 
-    it("panics on integer overflow when the setting asks for debug-build checks", async () => {
+    it("panics on integer overflow (debug-build checks are always on)", async () => {
       const consoleError = jest.spyOn(console, "error").mockImplementation(jest.fn());
-      Settings.RustOverflowChecks = true;
       try {
         const runningScript = await runRust(
           "overflows.rs",
@@ -612,7 +612,6 @@ pub async fn main(ns: NS) {
         );
         expect(runningScript.logs.join("\n")).toContain("panicked at overflows.rs:5:9:\nattempt to add with overflow");
       } finally {
-        Settings.RustOverflowChecks = false;
         consoleError.mockRestore();
       }
     });

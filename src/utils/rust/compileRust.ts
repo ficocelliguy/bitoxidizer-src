@@ -19,7 +19,6 @@ import {
 // Installs globalThis.κσ, the runtime helpers that compiled Rust scripts call.
 import "carciniscript/runtime";
 import { nsBindings } from "./NsBindings.generated";
-import { Settings } from "../../Settings/Settings";
 import type { Script } from "../../Script/Script";
 import type { ScriptFilePath } from "../../Paths/ScriptFilePath";
 
@@ -56,10 +55,27 @@ export class RustCompileError extends Error {
   }
 }
 
+/**
+ * The lines rustc prints with a diagnostic, after its headline: `help:` and `note:` lines, then the
+ * help line (the rule, for players who don't know Rust).
+ */
+export function rustDiagnosticDetails(d: Diagnostic): string[] {
+  return [
+    ...(d.helps ?? []).map((h) => `help: ${h}`),
+    ...(d.notes ?? []).map((n) => `note: ${n}`),
+    ...(d.help ? [d.help] : []),
+  ];
+}
+
+/** rustc's headline with the label under its span: `mismatched types: expected `f64`, found `&str``. */
+export function rustDiagnosticHeadline(d: Diagnostic): string {
+  return d.label ? `${d.message}: ${d.label}` : d.message;
+}
+
+/** One diagnostic as text: the headline, then its detail lines indented under it. */
 export function formatRustDiagnostic(filename: string, d: Diagnostic): string {
-  const first = `${filename}:${d.line}:${d.column}: ${d.message}`;
-  // The help line (the rule, for players who don't know Rust) on a second, indented line.
-  return d.help ? `${first}\n    ${d.help}` : first;
+  const first = `${filename}:${d.line}:${d.column}: ${rustDiagnosticHeadline(d)}`;
+  return [first, ...rustDiagnosticDetails(d)].join("\n    ");
 }
 
 /**

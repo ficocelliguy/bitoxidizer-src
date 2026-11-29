@@ -924,6 +924,7 @@ import nsDoc_bitburner_moneysource_class_md from "../../markdown/bitburner.money
 import nsDoc_bitburner_moneysource_codingcontract_md from "../../markdown/bitburner.moneysource.codingcontract.md?raw";
 import nsDoc_bitburner_moneysource_corporation_md from "../../markdown/bitburner.moneysource.corporation.md?raw";
 import nsDoc_bitburner_moneysource_crime_md from "../../markdown/bitburner.moneysource.crime.md?raw";
+import nsDoc_bitburner_moneysource_darknet_md from "../../markdown/bitburner.moneysource.darknet.md?raw";
 import nsDoc_bitburner_moneysource_gang_expenses_md from "../../markdown/bitburner.moneysource.gang_expenses.md?raw";
 import nsDoc_bitburner_moneysource_gang_md from "../../markdown/bitburner.moneysource.gang.md?raw";
 import nsDoc_bitburner_moneysource_hacking_md from "../../markdown/bitburner.moneysource.hacking.md?raw";
@@ -976,6 +977,8 @@ import nsDoc_bitburner_multipliers_work_money_md from "../../markdown/bitburner.
 import nsDoc_bitburner_netscriptport_clear_md from "../../markdown/bitburner.netscriptport.clear.md?raw";
 import nsDoc_bitburner_netscriptport_empty_md from "../../markdown/bitburner.netscriptport.empty.md?raw";
 import nsDoc_bitburner_netscriptport_full_md from "../../markdown/bitburner.netscriptport.full.md?raw";
+import nsDoc_bitburner_netscriptport_isempty_md from "../../markdown/bitburner.netscriptport.isempty.md?raw";
+import nsDoc_bitburner_netscriptport_isfull_md from "../../markdown/bitburner.netscriptport.isfull.md?raw";
 import nsDoc_bitburner_netscriptport_md from "../../markdown/bitburner.netscriptport.md?raw";
 import nsDoc_bitburner_netscriptport_nextwrite_md from "../../markdown/bitburner.netscriptport.nextwrite.md?raw";
 import nsDoc_bitburner_netscriptport_peek_md from "../../markdown/bitburner.netscriptport.peek.md?raw";
@@ -1075,8 +1078,6 @@ import nsDoc_bitburner_ns_hastorrouter_md from "../../markdown/bitburner.ns.hast
 import nsDoc_bitburner_ns_heart_md from "../../markdown/bitburner.ns.heart.md?raw";
 import nsDoc_bitburner_ns_httpworm_md from "../../markdown/bitburner.ns.httpworm.md?raw";
 import nsDoc_bitburner_ns_infiltration_md from "../../markdown/bitburner.ns.infiltration.md?raw";
-import nsDoc_bitburner_ns_isemptyport_md from "../../markdown/bitburner.ns.isemptyport.md?raw";
-import nsDoc_bitburner_ns_isfullport_md from "../../markdown/bitburner.ns.isfullport.md?raw";
 import nsDoc_bitburner_ns_islogenabled_md from "../../markdown/bitburner.ns.islogenabled.md?raw";
 import nsDoc_bitburner_ns_isrunning_md from "../../markdown/bitburner.ns.isrunning.md?raw";
 import nsDoc_bitburner_ns_kill_1_md from "../../markdown/bitburner.ns.kill_1.md?raw";
@@ -2571,6 +2572,7 @@ AllPages["nsDoc/bitburner.moneysource.class.md"] = nsDoc_bitburner_moneysource_c
 AllPages["nsDoc/bitburner.moneysource.codingcontract.md"] = nsDoc_bitburner_moneysource_codingcontract_md;
 AllPages["nsDoc/bitburner.moneysource.corporation.md"] = nsDoc_bitburner_moneysource_corporation_md;
 AllPages["nsDoc/bitburner.moneysource.crime.md"] = nsDoc_bitburner_moneysource_crime_md;
+AllPages["nsDoc/bitburner.moneysource.darknet.md"] = nsDoc_bitburner_moneysource_darknet_md;
 AllPages["nsDoc/bitburner.moneysource.gang_expenses.md"] = nsDoc_bitburner_moneysource_gang_expenses_md;
 AllPages["nsDoc/bitburner.moneysource.gang.md"] = nsDoc_bitburner_moneysource_gang_md;
 AllPages["nsDoc/bitburner.moneysource.hacking.md"] = nsDoc_bitburner_moneysource_hacking_md;
@@ -2623,6 +2625,8 @@ AllPages["nsDoc/bitburner.multipliers.work_money.md"] = nsDoc_bitburner_multipli
 AllPages["nsDoc/bitburner.netscriptport.clear.md"] = nsDoc_bitburner_netscriptport_clear_md;
 AllPages["nsDoc/bitburner.netscriptport.empty.md"] = nsDoc_bitburner_netscriptport_empty_md;
 AllPages["nsDoc/bitburner.netscriptport.full.md"] = nsDoc_bitburner_netscriptport_full_md;
+AllPages["nsDoc/bitburner.netscriptport.isempty.md"] = nsDoc_bitburner_netscriptport_isempty_md;
+AllPages["nsDoc/bitburner.netscriptport.isfull.md"] = nsDoc_bitburner_netscriptport_isfull_md;
 AllPages["nsDoc/bitburner.netscriptport.md"] = nsDoc_bitburner_netscriptport_md;
 AllPages["nsDoc/bitburner.netscriptport.nextwrite.md"] = nsDoc_bitburner_netscriptport_nextwrite_md;
 AllPages["nsDoc/bitburner.netscriptport.peek.md"] = nsDoc_bitburner_netscriptport_peek_md;
@@ -2722,8 +2726,6 @@ AllPages["nsDoc/bitburner.ns.hastorrouter.md"] = nsDoc_bitburner_ns_hastorrouter
 AllPages["nsDoc/bitburner.ns.heart.md"] = nsDoc_bitburner_ns_heart_md;
 AllPages["nsDoc/bitburner.ns.httpworm.md"] = nsDoc_bitburner_ns_httpworm_md;
 AllPages["nsDoc/bitburner.ns.infiltration.md"] = nsDoc_bitburner_ns_infiltration_md;
-AllPages["nsDoc/bitburner.ns.isemptyport.md"] = nsDoc_bitburner_ns_isemptyport_md;
-AllPages["nsDoc/bitburner.ns.isfullport.md"] = nsDoc_bitburner_ns_isfullport_md;
 AllPages["nsDoc/bitburner.ns.islogenabled.md"] = nsDoc_bitburner_ns_islogenabled_md;
 AllPages["nsDoc/bitburner.ns.isrunning.md"] = nsDoc_bitburner_ns_isrunning_md;
 AllPages["nsDoc/bitburner.ns.kill_1.md"] = nsDoc_bitburner_ns_kill_1_md;
