@@ -27,7 +27,7 @@
     "ajv": "^8.18.0",
     "arg": "^5.0.2",
     "bcryptjs": "^2.4.3",
-    "carciniscript": "^0.1.1",
+    "carciniscript": "^0.1.2",
     "clsx": "^1.2.1",
     "convert-source-map": "^2.0.0",
     "date-fns": "^2.30.0",
