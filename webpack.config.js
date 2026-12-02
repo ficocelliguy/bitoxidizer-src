@@ -90,7 +90,7 @@ module.exports = (env, argv) => {
 
   return {
     plugins: [
-      new MonacoWebpackPlugin({ languages: ["javascript", "typescript", "json", "css", "rust"] }),
+      new MonacoWebpackPlugin({ languages: ["javascript", "typescript", "json", "css"] }),
       new webpack.DefinePlugin({
         "process.env.NODE_ENV": isDevelopment ? '"development"' : '"production"',
       }),
